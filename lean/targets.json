@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-073654-6401-MonotoneGaugeEnvelopeBoundForWeightedTheta",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G=(V,E)$ be a finite simple graph and let $k$ be real with $0\\le k\\le |V|$. For $w\\in\\mathbb R_{\\ge 0}^{V}$ write $s_i=\\sqrt{w_i}$ and define the weighted Narasimhan–Manber parameter by\n$$\n\\vartheta_k(G,w)\n=\\max\\{s^{\\mathsf T}Xs:\\ X=X^{\\mathsf T},\\ 0\\preceq X\\preceq I,\\ \\operatorname{tr}X=k,\\ X_{ij}=0\\text{ if }\\{i,j\\}\\in E\\}.\n$$\nLet $\\vartheta_k^{\\mathrm{conv}}(G,\\cdot)$ be the pointwise largest monotone gauge on $\\mathbb R_{\\ge0}^{V}$ dominated by $\\vartheta_k(G,\\cdot)$.\n\nLet $\\operatorname{TH}(G)$ be the theta body. A vector $x\\in\\mathbb R^V$ belongs to it if there is a real symmetric matrix $Y$ indexed by $V$ such that\n$$\n\\operatorname{diag}Y=x,\\qquad Y_{ij}=0\\text{ if }\\{i,j\\}\\in E,\\qquad\n\\begin{pmatrix}1&x^{\\mathsf T}\\\\x&Y\\end{pmatrix}\\succeq0.\n$$\nWrite $\\operatorname{TH}_k(G)=k\\operatorname{TH}(G)\\cap[0,1]^V$ and $\\theta_k(G,w)=\\max\\{\\sum_{i\\in V}w_i x_i:x\\in\\operatorname{TH}_k(G)\\}$.\n\nDoes\n$$\n\\vartheta_k^{\\mathrm{conv}}(G,w)\\le\\theta_k(G,w)\n$$\nhold for every such graph $G$, every such real $k$, and every nonnegative weight vector $w$?",
+          "title": "Monotone gauge envelope bound for weighted theta",
+          "value": "Determines whether the support function of the generalized theta body bounds the entire monotone gauge envelope of the weighted Narasimhan–Manber relaxation across graphs, feasible real fold parameters, and nonnegative vertex weights."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 为有限简单图，$k$ 为满足 $0\\le k\\le |V|$ 的实数。对 $w\\in\\mathbb R_{\\ge 0}^{V}$，记 $s_i=\\sqrt{w_i}$，定义带权 Narasimhan–Manber 参数\n$$\n\\vartheta_k(G,w)\n=\\max\\{s^{\\mathsf T}Xs:\\ X=X^{\\mathsf T},\\ 0\\preceq X\\preceq I,\\ \\operatorname{tr}X=k,\\ X_{ij}=0\\text{ 若 }\\{i,j\\}\\in E\\}.\n$$\n令 $\\vartheta_k^{\\mathrm{conv}}(G,\\cdot)$ 为 $\\mathbb R_{\\ge0}^{V}$ 上由 $\\vartheta_k(G,\\cdot)$ 逐点控制的最大单调规范函数。\n\n记 $\\operatorname{TH}(G)$ 为 theta 体。向量 $x\\in\\mathbb R^V$ 属于该体，当且仅当存在以 $V$ 为索引集的实对称矩阵 $Y$ 满足\n$$\n\\operatorname{diag}Y=x,\\qquad Y_{ij}=0\\text{ 若 }\\{i,j\\}\\in E,\\qquad\n\\begin{pmatrix}1&x^{\\mathsf T}\\\\x&Y\\end{pmatrix}\\succeq0.\n$$\n记 $\\operatorname{TH}_k(G)=k\\operatorname{TH}(G)\\cap[0,1]^V$，并令 $\\theta_k(G,w)=\\max\\{\\sum_{i\\in V}w_i x_i:x\\in\\operatorname{TH}_k(G)\\}$。\n\n对每个这样的图 $G$、每个这样的实数 $k$ 和每个非负权向量 $w$，是否有\n$$\n\\vartheta_k^{\\mathrm{conv}}(G,w)\\le\\theta_k(G,w) \\, ?\n$$",
+          "title": "带权 theta 参数的单调规范包络上界",
+          "value": "判断广义 theta 体的支撑函数是否在所有图、可行实参数与非负顶点权重上控制带权 Narasimhan–Manber 松弛的整个单调规范包络。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcel K. Carli Silva",
+          "Gabriel Coutinho",
+          "Thiago Oliveira",
+          "Levent Tunçel"
+        ],
+        "locator": "Section Seven, Open Questions, first item, second displayed inequality, page seventeen",
+        "path": "README.md",
+        "prior_credit": "The four authors of the cited paper posed this comparison in its first version. The weighted semidefinite program is credited to Farid Alizadeh. The classical theta body and weighted theta function are due to Martin Grötschel, László Lovász, and Alexander Schrijver.",
+        "revision": "34a12a143a2c80d20dfc8b7a7519df48d46d801f",
+        "sha256": "50ecd5fcb9ca4ab59b237c6e2b077fb334fcbdd77d529dbb309bb39419de8f26"
+      },
+      "state": "preparing",
+      "target_digest": "2c4a0f8a14ebeb589d7597e6551e6ce024e59ec261aab0bf1125a0c9caeac92c"
+    }
+  }
 }
