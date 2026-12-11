@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A vertex set of cardinality zero forces zero trace and has a unique weight vector. Positive cardinality also permits the zero parameter and zero weights.",
+      "clause": "graph-parameter-weight-domain",
+      "conclusion": "The same envelope comparison is required for each choice of graph, feasible fold parameter and weight. No symmetry or graph regularity is assumed.",
+      "definitions": "A finite type with decidable equality indexes graph vertices and matrices. A function from vertices to nonnegative reals gives the weights.",
+      "dependencies": "The matrix indices use the finite graph type and the order assumptions are taken in the real numbers. The weights are coerced to reals under the square root.",
+      "hypotheses": "The fold parameter lies between zero and the vertex count, inclusive. This is precisely the feasible range of the real exact-trace contraction constraint.",
+      "nonvacuity": "For a nonempty vertex type the identity times the parameter divided by the vertex count is feasible. The zero-size matrix works at zero vertices.",
+      "quantifiers": "The target is universal in the finite vertex type, its simple graph, the real fold parameter and every nonnegative weight vector.",
+      "scope_and_credit": "Section Seven asks about nonnegative parameters using the weighted program of Section Five. The exact-trace feasibility implicit in that program gives the upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive semidefinite matrix of zero trace is zero. At full trace the positive semidefinite identity complement has zero trace and the witness is the identity.",
+      "clause": "weighted-narasimhan-manber-sdp",
+      "conclusion": "The real supremum ranges over exactly the feasible quadratic objective values. This set has an attained maximum by compactness of the real finite-dimensional feasible region.",
+      "definitions": "The entrywise square root gives the two factors of the quadratic objective. The double sum equals the matrix inner product of the square-root outer product with the witness matrix.",
+      "dependencies": "The two semidefinite conditions encode the real semidefinite order. The entries of the adjacency matrix pick out precisely the constraints expressed using adjacency.",
+      "hypotheses": "The witness and its identity complement are both positive semidefinite. The first condition includes symmetry over the reals. The trace is prescribed and every adjacent entry is zero.",
+      "nonvacuity": "A scalar diagonal contraction is feasible within the prescribed real trace range for nonempty vertices. It has objective equal to the scalar times total weight. The zero-size case uses the zero matrix.",
+      "quantifiers": "For every fixed graph and feasible real fold parameter the weighted relaxation is evaluated separately at each nonnegative weight vector.",
+      "scope_and_credit": "Section Five, subsection One credits the weighted program to Alizadeh. This is the Narasimhan–Manber relaxation used to dominate the gauges in the paper question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector is admitted by the zero witness. For the graph with no vertices the remaining augmented matrix consists of the single entry one.",
+      "clause": "classical-theta-body",
+      "conclusion": "The set in the target contains exactly the vectors admitted by the classical theta body description invoked in the proof of Theorem Twenty.",
+      "definitions": "The added Option index is the first block row and column. Its diagonal entry is one, its two off-diagonal strips are the vector and its transpose, and its remaining block is the witness.",
+      "dependencies": "Reading adjacency on the given graph implements the entrywise adjacency constraint. A fresh singleton index implements the block augmentation without a choice of vertex.",
+      "hypotheses": "The prescribed witness diagonal and adjacent zeros accompany positive semidefiniteness of the whole block. The whole-block condition also implies symmetry of its real witness block.",
+      "nonvacuity": "The zero witness establishes nonemptiness for every graph. At any existing vertex the corresponding unit vector is admitted by its diagonal rank one witness.",
+      "quantifiers": "For each real vector on the fixed finite vertex set, membership is expressed by existence of one real square witness matrix.",
+      "scope_and_credit": "The classical body is the one used in Section Six and its block description is recalled in the proof of Theorem Twenty. The weighted geometry is credited in the original bibliography.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter zero the scaled body consists of zero. Zero weights give zero objective for every feasible body vector, including the unique vector on an empty vertex set.",
+      "clause": "fold-theta-support",
+      "conclusion": "The real supremum gives exactly the support function of the generalized theta body. Equation Twenty Six writes this value as a maximum, attained by compactness and nonemptiness.",
+      "definitions": "Membership means being the fold parameter times a classical body vector and satisfying the unit interval constraints in every coordinate. The real sum is the weighted inner product.",
+      "dependencies": "The target follows the real scaling form of Equation Twenty Five and the support in Equation Twenty Six. It avoids division by the fold parameter at zero.",
+      "hypotheses": "The same nonnegative real fold parameter scales the whole body, including zero. The box restrictions apply after scaling and the classical witness remains in the original body.",
+      "nonvacuity": "The zero body witness survives scaling and clipping. In nonempty dimension with positive parameter, clipping a suitable multiple of a unit vector supplies a nonzero body point.",
+      "quantifiers": "For each fixed graph, feasible parameter and nonnegative weights, the objective varies over all witnesses in the scaled and clipped theta body.",
+      "scope_and_credit": "The support function is the theta on the right side of the second comparison in Section Seven, first item. No extra entrywise constraint from the Schrijver variant is imposed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking the homogeneous factor zero yields zero at the origin. With zero trace the domination and nonnegativity force every admitted function to vanish everywhere.",
+      "clause": "monotone-gauge-axioms",
+      "conclusion": "The pointwise supremum of this nonempty bounded family remains a monotone gauge. At positive feasible fold parameter the family has a positive definite member and the largest member is positive definite.",
+      "definitions": "The range is the real numbers, so values are finite. The four clauses are nonnegativity, positive homogeneity, subadditivity and monotonicity for the coordinatewise order.",
+      "dependencies": "Section Five, subsection Two gives the gauge axioms and the coordinatewise order. The largest dominated function of Section Seven is unchanged on positive parameters by admitting non-strict candidates.",
+      "hypotheses": "For envelope candidacy the final target additionally requires domination at every nonnegative input. The gauge test itself does not assume strict positivity of every candidate.",
+      "nonvacuity": "The zero function qualifies at every feasible parameter. At positive parameter on a nonempty graph the diagonal contraction makes a positive multiple of the sum of coordinates an admitted gauge.",
+      "quantifiers": "The two arguments range over all nonnegative vectors, the homogeneous factor ranges over all nonnegative reals, and the order premise compares every coordinate.",
+      "scope_and_credit": "This choice of gauge class implements the boundary behavior implicit in the nonnegative fold parameter of the question. The original discussion distinguishes positive definite gauges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero trace the original semidefinite value and the envelope vanish, while the scaled body is the singleton zero. At zero weights both sides vanish by homogeneity.",
+      "clause": "envelope-upper-bound",
+      "conclusion": "The target compares the envelope as the left-hand side to the generalized theta support as the right-hand side, with the same non-strict inequality as the paper.",
+      "definitions": "The set under the last supremum consists of all candidate gauge values at the given weight. Its pointwise supremum is the largest dominated monotone gauge.",
+      "dependencies": "This clause uses the weighted program of Section Five, the gauge axioms of the same section, and the convex body and support from Section Six.",
+      "hypotheses": "Feasibility of the weighted program and pointwise domination provide a finite upper bound for candidate values. The zero gauge and nonnegative objectives ensure nonemptiness.",
+      "nonvacuity": "A dominating finite objective bound and an explicit zero candidate suffice for the real supremum. The theta support has the zero body point and is bounded by total weight.",
+      "quantifiers": "Every nonnegative weight vector is tested, and the candidate set contains each gauge dominated at every input for that same graph and fold parameter.",
+      "scope_and_credit": "Section Seven, first item, second display is an independently phrased universal comparison posed by Carli Silva, Coutinho, Oliveira and Tunçel. The adjoining displays and follow-up questions have separate propositions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0ebe2392b089f4b317c5625aab09c569443a6446487942a4880368c6b4060f6d",
+  "repository": "lean4human/L4H-20261211-073654-6401-MonotoneGaugeEnvelopeBoundForWeightedTheta",
+  "reviewer_operation": "site-review-3y9JU2lrIQX-lyH3IPhnt1uGdLi-PKa5UNOGnZ5Rh58",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen source covers the whole second comparison independently posed in the first open question of Section Seven. Page eleven supplies the weighted semidefinite program, page twelve supplies the gauge axioms and pages fourteen and fifteen supply the generalized body, support function and classical block description. The target preserves the finite graph and all nonnegative weight quantifiers, the real feasible trace range, the pointwise domination and the stated inequality direction. For positive feasible trace a positive multiple of total weight is a dominated positive definite gauge. At zero trace the zero envelope extends the question to its explicitly included boundary. The first displayed comparison and the subsequent equality question are separately posed. The archived nonconvexity result answers the first sentence of the fourth question.",
+  "source_digest": "50ecd5fcb9ca4ab59b237c6e2b077fb334fcbdd77d529dbb309bb39419de8f26",
+  "target_id": "proposition"
+}
