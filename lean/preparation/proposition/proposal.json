@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite simple graph and let $k$ be real with $0\\le k\\le |V|$. For $w\\in\\mathbb R_{\\ge 0}^{V}$ write $s_i=\\sqrt{w_i}$ and define the weighted Narasimhan–Manber parameter by",
+      "id": "graph-parameter-weight-domain",
+      "lean_fragment": "  ∀ (V : Type) [Fintype V] [DecidableEq V],\n    ∀ (G : SimpleGraph V) (k : ℝ), 0 ≤ k → k ≤ (Fintype.card V : ℝ) →\n      let vartheta : (V → NNReal) → ℝ := fun w =>\n        let v : V → ℝ := fun i => Real.sqrt (w i : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\vartheta_k(G,w)\n=\\max\\{s^{\\mathsf T}Xs:\\ X=X^{\\mathsf T},\\ 0\\preceq X\\preceq I,\\ \\operatorname{tr}X=k,\\ X_{ij}=0\\text{ if }\\{i,j\\}\\in E\\}.\n$$",
+      "id": "weighted-narasimhan-manber-sdp",
+      "lean_fragment": "      let vartheta : (V → NNReal) → ℝ := fun w =>\n        let v : V → ℝ := fun i => Real.sqrt (w i : ℝ)\n        sSup {r : ℝ | ∃ X : Matrix V V ℝ,\n          X.PosSemidef ∧ (1 - X).PosSemidef ∧ X.trace = k ∧\n          (∀ i j, G.Adj i j → X i j = 0) ∧\n          r = Finset.univ.sum (fun i => Finset.univ.sum (fun j => v i * X i j * v j))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\operatorname{TH}(G)$ be the theta body. A vector $x\\in\\mathbb R^V$ belongs to it if there is a real symmetric matrix $Y$ indexed by $V$ such that\n$$\n\\operatorname{diag}Y=x,\\qquad Y_{ij}=0\\text{ if }\\{i,j\\}\\in E,\\qquad\n\\begin{pmatrix}1&x^{\\mathsf T}\\\\x&Y\\end{pmatrix}\\succeq0.\n$$",
+      "id": "classical-theta-body",
+      "lean_fragment": "      let thetaBody : Set (V → ℝ) :=\n        {x | ∃ Y : Matrix V V ℝ,\n          (∀ i, Y i i = x i) ∧ (∀ i j, G.Adj i j → Y i j = 0) ∧\n          (Matrix.of (fun a b : Option V =>\n            match a, b with\n            | none, none => (1 : ℝ)\n            | none, some j => x j\n            | some i, none => x i\n            | some i, some j => Y i j)).PosSemidef}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\operatorname{TH}_k(G)=k\\operatorname{TH}(G)\\cap[0,1]^V$ and $\\theta_k(G,w)=\\max\\{\\sum_{i\\in V}w_i x_i:x\\in\\operatorname{TH}_k(G)\\}$.",
+      "id": "fold-theta-support",
+      "lean_fragment": "      let thetaFold : (V → NNReal) → ℝ := fun w =>\n        sSup {r : ℝ | ∃ x : V → ℝ,\n          (∀ i, 0 ≤ x i ∧ x i ≤ 1) ∧\n          (∃ y ∈ thetaBody, ∀ i, x i = k * y i) ∧\n          r = Finset.univ.sum (fun i => (w i : ℝ) * x i)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A monotone gauge here is a finite nonnegative function $\\kappa$ on the nonnegative orthant such that, for $u,v\\ge0$ and $t\\ge0$,\n$$\n\\kappa(tu)=t\\kappa(u),\\qquad\n\\kappa(u+v)\\le\\kappa(u)+\\kappa(v),\\qquad\nu\\le v\\ \\Longrightarrow\\ \\kappa(u)\\le\\kappa(v),\n$$\nwhere vector inequalities are coordinatewise. The largest dominated gauge is the pointwise supremum of all such $\\kappa$ with $\\kappa(u)\\le\\vartheta_k(G,u)$ for every $u\\ge0$. For $0<k\\le |V|$ it is positive definite. At $k=0$ the envelope and the support function are both zero.",
+      "id": "monotone-gauge-axioms",
+      "lean_fragment": "      let monotoneGauge : ((V → NNReal) → ℝ) → Prop := fun κ =>\n        (∀ x, 0 ≤ κ x) ∧\n        (∀ (t : NNReal) (x : V → NNReal), κ (fun i => t * x i) = (t : ℝ) * κ x) ∧\n        (∀ x y, κ (x + y) ≤ κ x + κ y) ∧\n        (∀ x y, (∀ i, x i ≤ y i) → κ x ≤ κ y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does\n$$\n\\vartheta_k^{\\mathrm{conv}}(G,w)\\le\\theta_k(G,w)\n$$\nhold for every such graph $G$, every such real $k$, and every nonnegative weight vector $w$?",
+      "id": "envelope-upper-bound",
+      "lean_fragment": "      ∀ w : V → NNReal,\n        sSup {r : ℝ | ∃ κ : (V → NNReal) → ℝ,\n          monotoneGauge κ ∧ (∀ x, κ x ≤ vartheta x) ∧ r = κ w} ≤ thetaFold w",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-34a12a143a2c80d20dfc8b7a7519df48d46d801f",
+  "reading": {
+    "en": {
+      "contribution": "This registration asks whether the generalized theta support function upper bounds that gauge envelope for every finite simple graph, feasible real fold parameter and nonnegative vertex weight vector.",
+      "credit": "Marcel K. Carli Silva, Gabriel Coutinho, Thiago Oliveira and Levent Tunçel posed the comparison. The paper credits Farid Alizadeh for the weighted program and Grötschel, Lovász and Schrijver for the classical weighted theta theory.",
+      "motivation": "The weighted Narasimhan–Manber relaxation can fail subadditivity. Its largest dominated monotone gauge provides a way to ask how much of the relaxation the generalized theta body controls.",
+      "statement": "Let $G=(V,E)$ be a finite simple graph and let $k$ be real with $0\\le k\\le |V|$. For $w\\in\\mathbb R_{\\ge 0}^{V}$ write $s_i=\\sqrt{w_i}$ and define the weighted Narasimhan–Manber parameter by\n$$\n\\vartheta_k(G,w)\n=\\max\\{s^{\\mathsf T}Xs:\\ X=X^{\\mathsf T},\\ 0\\preceq X\\preceq I,\\ \\operatorname{tr}X=k,\\ X_{ij}=0\\text{ if }\\{i,j\\}\\in E\\}.\n$$\nLet $\\vartheta_k^{\\mathrm{conv}}(G,\\cdot)$ be the pointwise largest monotone gauge on $\\mathbb R_{\\ge0}^{V}$ dominated by $\\vartheta_k(G,\\cdot)$.\n\nLet $\\operatorname{TH}(G)$ be the theta body. A vector $x\\in\\mathbb R^V$ belongs to it if there is a real symmetric matrix $Y$ indexed by $V$ such that\n$$\n\\operatorname{diag}Y=x,\\qquad Y_{ij}=0\\text{ if }\\{i,j\\}\\in E,\\qquad\n\\begin{pmatrix}1&x^{\\mathsf T}\\\\x&Y\\end{pmatrix}\\succeq0.\n$$\nWrite $\\operatorname{TH}_k(G)=k\\operatorname{TH}(G)\\cap[0,1]^V$ and $\\theta_k(G,w)=\\max\\{\\sum_{i\\in V}w_i x_i:x\\in\\operatorname{TH}_k(G)\\}$.\n\nDoes\n$$\n\\vartheta_k^{\\mathrm{conv}}(G,w)\\le\\theta_k(G,w)\n$$\nhold for every such graph $G$, every such real $k$, and every nonnegative weight vector $w$?",
+      "title": "Monotone gauge envelope bound for weighted theta"
+    },
+    "zh": {
+      "contribution": "本题登记一个全称比较，询问对每个有限简单图、每个可行的实数折数和每个非负顶点权向量，广义 theta 体的支撑函数是否为该规范包络的上界。",
+      "credit": "Marcel K. Carli Silva、Gabriel Coutinho、Thiago Oliveira 和 Levent Tunçel 提出这一比较。论文将带权半定规划归于 Farid Alizadeh，并引 Grötschel、Lovász 和 Schrijver 的经典带权 theta 理论。",
+      "motivation": "带权 Narasimhan–Manber 松弛可能不满足次可加性。取逐点受它控制的最大单调规范函数，可以考察广义 theta 体的支撑函数能否控制保留下来的部分。",
+      "statement": "设 $G=(V,E)$ 为有限简单图，$k$ 为满足 $0\\le k\\le |V|$ 的实数。对 $w\\in\\mathbb R_{\\ge 0}^{V}$，记 $s_i=\\sqrt{w_i}$，定义带权 Narasimhan–Manber 参数\n$$\n\\vartheta_k(G,w)\n=\\max\\{s^{\\mathsf T}Xs:\\ X=X^{\\mathsf T},\\ 0\\preceq X\\preceq I,\\ \\operatorname{tr}X=k,\\ X_{ij}=0\\text{ 若 }\\{i,j\\}\\in E\\}.\n$$\n令 $\\vartheta_k^{\\mathrm{conv}}(G,\\cdot)$ 为 $\\mathbb R_{\\ge0}^{V}$ 上由 $\\vartheta_k(G,\\cdot)$ 逐点控制的最大单调规范函数。\n\n记 $\\operatorname{TH}(G)$ 为 theta 体。向量 $x\\in\\mathbb R^V$ 属于该体，当且仅当存在以 $V$ 为索引集的实对称矩阵 $Y$ 满足\n$$\n\\operatorname{diag}Y=x,\\qquad Y_{ij}=0\\text{ 若 }\\{i,j\\}\\in E,\\qquad\n\\begin{pmatrix}1&x^{\\mathsf T}\\\\x&Y\\end{pmatrix}\\succeq0.\n$$\n记 $\\operatorname{TH}_k(G)=k\\operatorname{TH}(G)\\cap[0,1]^V$，并令 $\\theta_k(G,w)=\\max\\{\\sum_{i\\in V}w_i x_i:x\\in\\operatorname{TH}_k(G)\\}$。\n\n对每个这样的图 $G$、每个这样的实数 $k$ 和每个非负权向量 $w$，是否有\n$$\n\\vartheta_k^{\\mathrm{conv}}(G,w)\\le\\theta_k(G,w) \\, ?\n$$",
+      "title": "带权 theta 参数的单调规范包络上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-073654-6401-MonotoneGaugeEnvelopeBoundForWeightedTheta",
+  "review_scope": {
+    "boundary_cases": "Zero trace forces zero objectives on both sides. Zero weights also give zero. A graph with no vertices only admits zero trace and has a unique empty weight vector. Full trace is allowed.",
+    "correspondence": {
+      "conclusion": "At every nonnegative weight vector the pointwise largest monotone gauge dominated by the weighted Narasimhan–Manber function is at most the generalized theta support value.",
+      "correspondence": "The finitely indexed matrix objectives and support sums implement the paper definitions. Bounded nonempty real suprema express the two maxima and the gauge envelope. The coordinatewise gauge test and pointwise domination impose the same conditions.",
+      "definitions": "The weighted Narasimhan–Manber program uses square-root weighted quadratic objectives with real exact-trace contractions. The generalized theta support uses the scaled classical theta body clipped by the unit box. The envelope ranges over dominated monotone gauges.",
+      "hypotheses": "All vertex weights are nonnegative reals and graphs are finite and simple. The fold parameter is real and lies in the feasible closed interval from zero to the vertex count.",
+      "reviewer": "site-review-3y9JU2lrIQX-lyH3IPhnt1uGdLi-PKa5UNOGnZ5Rh58",
+      "scope": "The first item expressly poses this second universal comparison. Its first display compares the generalized theta support directly to the weighted relaxation. The equality follow-up and the fourth item concern separate questions.",
+      "source_statement": "ArXiv first version, Section Seven, Open Questions, first item, second displayed inequality on page seventeen. The authors explicitly ask whether the monotone gauge envelope is at most the generalized theta support function."
+    },
+    "dependencies": "The original paper supplies the weighted formulation and gauge terminology in Section Five and the theta-body formulas and block representation in Section Six. The frozen target defines the components using only Mathlib.",
+    "domains": "Finite simple graphs, real matrices, nonnegative real weights and all feasible real fold parameters, with no integrality or vertex transitivity restriction.",
+    "nonvacuity": "The feasible diagonal contraction and the zero theta-body point provide nonempty optimization domains. The zero gauge is admissible, and the upper bound by the total weight keeps the supremum finite.",
+    "preparer": "site-publication-34a12a143a2c80d20dfc8b7a7519df48d46d801f",
+    "reviewer": "site-review-3y9JU2lrIQX-lyH3IPhnt1uGdLi-PKa5UNOGnZ5Rh58",
+    "source_sha256": "50ecd5fcb9ca4ab59b237c6e2b077fb334fcbdd77d529dbb309bb39419de8f26",
+    "target_digest": "2c4a0f8a14ebeb589d7597e6551e6ce024e59ec261aab0bf1125a0c9caeac92c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcel K. Carli Silva",
+      "Gabriel Coutinho",
+      "Thiago Oliveira",
+      "Levent Tunçel"
+    ],
+    "locator": "Section Seven, Open Questions, first item, second displayed inequality, page seventeen",
+    "path": "README.md",
+    "prior_credit": "The four authors of the cited paper posed this comparison in its first version. The weighted semidefinite program is credited to Farid Alizadeh. The classical theta body and weighted theta function are due to Martin Grötschel, László Lovász, and Alexander Schrijver.",
+    "revision": "34a12a143a2c80d20dfc8b7a7519df48d46d801f",
+    "sha256": "50ecd5fcb9ca4ab59b237c6e2b077fb334fcbdd77d529dbb309bb39419de8f26"
+  },
+  "source_digest": "50ecd5fcb9ca4ab59b237c6e2b077fb334fcbdd77d529dbb309bb39419de8f26",
+  "sources": {
+    "README.md": {
+      "sha256": "50ecd5fcb9ca4ab59b237c6e2b077fb334fcbdd77d529dbb309bb39419de8f26"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V],\n    ∀ (G : SimpleGraph V) (k : ℝ), 0 ≤ k → k ≤ (Fintype.card V : ℝ) →\n      let vartheta : (V → NNReal) → ℝ := fun w =>\n        let v : V → ℝ := fun i => Real.sqrt (w i : ℝ)\n        sSup {r : ℝ | ∃ X : Matrix V V ℝ,\n          X.PosSemidef ∧ (1 - X).PosSemidef ∧ X.trace = k ∧\n          (∀ i j, G.Adj i j → X i j = 0) ∧\n          r = Finset.univ.sum (fun i => Finset.univ.sum (fun j => v i * X i j * v j))}\n      let thetaBody : Set (V → ℝ) :=\n        {x | ∃ Y : Matrix V V ℝ,\n          (∀ i, Y i i = x i) ∧ (∀ i j, G.Adj i j → Y i j = 0) ∧\n          (Matrix.of (fun a b : Option V =>\n            match a, b with\n            | none, none => (1 : ℝ)\n            | none, some j => x j\n            | some i, none => x i\n            | some i, some j => Y i j)).PosSemidef}\n      let thetaFold : (V → NNReal) → ℝ := fun w =>\n        sSup {r : ℝ | ∃ x : V → ℝ,\n          (∀ i, 0 ≤ x i ∧ x i ≤ 1) ∧\n          (∃ y ∈ thetaBody, ∀ i, x i = k * y i) ∧\n          r = Finset.univ.sum (fun i => (w i : ℝ) * x i)}\n      let monotoneGauge : ((V → NNReal) → ℝ) → Prop := fun κ =>\n        (∀ x, 0 ≤ κ x) ∧\n        (∀ (t : NNReal) (x : V → NNReal), κ (fun i => t * x i) = (t : ℝ) * κ x) ∧\n        (∀ x y, κ (x + y) ≤ κ x + κ y) ∧\n        (∀ x y, (∀ i, x i ≤ y i) → κ x ≤ κ y)\n      ∀ w : V → NNReal,\n        sSup {r : ℝ | ∃ κ : (V → NNReal) → ℝ,\n          monotoneGauge κ ∧ (∀ x, κ x ≤ vartheta x) ∧ r = κ w} ≤ thetaFold w\n",
+    "state": "preparing",
+    "target_digest": "2c4a0f8a14ebeb589d7597e6551e6ce024e59ec261aab0bf1125a0c9caeac92c"
+  },
+  "target_id": "proposition"
+}
