@@ -24,6 +24,30 @@
           "value": "判断广义 theta 体的支撑函数是否在所有图、可行实参数与非负顶点权重上控制带权 Narasimhan–Manber 松弛的整个单调规范包络。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero trace forces zero objectives on both sides. Zero weights also give zero. A graph with no vertices only admits zero trace and has a unique empty weight vector. Full trace is allowed.",
+        "correspondence": {
+          "conclusion": "At every nonnegative weight vector the pointwise largest monotone gauge dominated by the weighted Narasimhan–Manber function is at most the generalized theta support value.",
+          "correspondence": "The finitely indexed matrix objectives and support sums implement the paper definitions. Bounded nonempty real suprema express the two maxima and the gauge envelope. The coordinatewise gauge test and pointwise domination impose the same conditions.",
+          "definitions": "The weighted Narasimhan–Manber program uses square-root weighted quadratic objectives with real exact-trace contractions. The generalized theta support uses the scaled classical theta body clipped by the unit box. The envelope ranges over dominated monotone gauges.",
+          "hypotheses": "All vertex weights are nonnegative reals and graphs are finite and simple. The fold parameter is real and lies in the feasible closed interval from zero to the vertex count.",
+          "reviewer": "site-review-3y9JU2lrIQX-lyH3IPhnt1uGdLi-PKa5UNOGnZ5Rh58",
+          "scope": "The first item expressly poses this second universal comparison. Its first display compares the generalized theta support directly to the weighted relaxation. The equality follow-up and the fourth item concern separate questions.",
+          "source_statement": "ArXiv first version, Section Seven, Open Questions, first item, second displayed inequality on page seventeen. The authors explicitly ask whether the monotone gauge envelope is at most the generalized theta support function."
+        },
+        "dependencies": "The original paper supplies the weighted formulation and gauge terminology in Section Five and the theta-body formulas and block representation in Section Six. The frozen target defines the components using only Mathlib.",
+        "domains": "Finite simple graphs, real matrices, nonnegative real weights and all feasible real fold parameters, with no integrality or vertex transitivity restriction.",
+        "evidence": {
+          "audit_sha256": "d0a8d674f9efa63ea07f3522abc0da5158d4fdccaff1e5db4c7e5d5413747101",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0ebe2392b089f4b317c5625aab09c569443a6446487942a4880368c6b4060f6d"
+        },
+        "nonvacuity": "The feasible diagonal contraction and the zero theta-body point provide nonempty optimization domains. The zero gauge is admissible, and the upper bound by the total weight keeps the supremum finite.",
+        "preparer": "site-publication-34a12a143a2c80d20dfc8b7a7519df48d46d801f",
+        "reviewer": "site-review-3y9JU2lrIQX-lyH3IPhnt1uGdLi-PKa5UNOGnZ5Rh58",
+        "source_sha256": "50ecd5fcb9ca4ab59b237c6e2b077fb334fcbdd77d529dbb309bb39419de8f26",
+        "target_digest": "2c4a0f8a14ebeb589d7597e6551e6ce024e59ec261aab0bf1125a0c9caeac92c"
+      },
       "source": {
         "authors": [
           "Marcel K. Carli Silva",
@@ -37,7 +61,7 @@
         "revision": "34a12a143a2c80d20dfc8b7a7519df48d46d801f",
         "sha256": "50ecd5fcb9ca4ab59b237c6e2b077fb334fcbdd77d529dbb309bb39419de8f26"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2c4a0f8a14ebeb589d7597e6551e6ce024e59ec261aab0bf1125a0c9caeac92c"
     }
   }
